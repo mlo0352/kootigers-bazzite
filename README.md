@@ -80,6 +80,12 @@ automatically on the first installed-system boot and after future updates.
 
 ## Verify on the physical KooTigers
 
+Physical installation testing on November 28, 2026 confirmed that the built-in
+touchscreen works immediately after booting the installed custom image. This
+validates the Goodix initialization service and input mapping on the tested
+KooTigers unit. Automatic rotation and behavior across future firmware changes
+still need separate validation.
+
 After the first installed-system boot, run:
 
 ```bash
@@ -100,8 +106,9 @@ monitor-sensor
 If touch still fails, send the complete output of
 `sudo kootigers-touchscreen-diagnose`, the current boot's service journal, and
 `sudo journalctl -b -k` together with the exact KooTigers model/firmware
-version. CI can prove that the files, service enablement, packages, and kernel
-modules are in the image, but it cannot prove physical touch input or rotation.
+version. CI proves that the files, service enablement, packages, and kernel
+modules are in the image; the physical test above provides the hardware input
+validation that CI itself cannot perform.
 
 ## Updates, rollback, and recovery
 

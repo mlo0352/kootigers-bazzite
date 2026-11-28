@@ -12,10 +12,22 @@
 - ISO size: `5966096384` bytes (`5.556360` GiB)
 - ISO SHA-256: `6d5fcb5c10a7946d0e9b78f6ba15d0f043a5637fcb5abd609ed3465abc487762`
 
+## Maintenance update: 2026-11-28
+
+- Scheduled builds began failing after GHCR garbage-collected the old untagged
+  Bazzite manifest pinned by the original Containerfile.
+- Repair commit: `7fe1f0aae370840082b8756c70d1860549a0078d`
+- Successful repair OCI workflow run ID: `46176997372`
+- Verified repaired GHCR manifest digest:
+  `sha256:9c9fb93c1187c80bf538a7d3c3bda1306d5509b1aabac914e8345fd4ee128794`
+- The Containerfile now follows the current Universal Blue template by tracking
+  `ghcr.io/ublue-os/bazzite:stable` without a digest that can become unreachable.
+
 ## Important deviations from the upstream template
 
-- The project uses the template's normal digest-pinned Bazzite KDE stable base,
-  but removes the example `tmux` package and `podman.socket` enablement.
+- The project uses the template's normal Bazzite KDE stable base and removes the
+  example `tmux` package and `podman.socket` enablement. As of the maintenance
+  update above, it follows the current template's unpinned `stable` reference.
 - The ISO-only workflow directly selects `disk_config/iso-kde.toml`, resolving
   the upstream workflow's stale `disk_config/iso.toml` reference. It builds
   only an amd64 Anaconda ISO and uploads it to GitHub Actions; ARM, QCOW2, and
@@ -40,10 +52,12 @@ installation itself; a USB mouse or keyboard should be available.
 CI verified the touchscreen files, enabled service, sensor package, and current
 Bazzite kernel modules. The final ISO was independently hashed on Windows and
 its ISO9660 contents were listed successfully, including BIOS/UEFI boot files,
-kernel/initrd, `images/install.img`, and the embedded OCI layout. The following
-still require the physical KooTigers machine:
+kernel/initrd, `images/install.img`, and the embedded OCI layout.
 
-- Goodix GDIX1002 enumeration and touch response after first installed boot.
-- Correct touchscreen coordinate mapping on the built-in LCD.
-- Whether the hardware exposes a supported IIO orientation sensor.
-- The effects of the parent Intel LPSS/I2C PCI unbind/rebind on this firmware.
+On November 28, 2026, the image was installed on the physical KooTigers unit
+and the built-in touchscreen was confirmed working immediately, including
+usable input mapping on the built-in LCD. The following remain unverified:
+
+- Whether the hardware exposes a supported IIO orientation sensor and supports
+  reliable automatic rotation.
+- Touchscreen behavior across future device firmware changes.
