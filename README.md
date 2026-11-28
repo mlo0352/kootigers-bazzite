@@ -110,6 +110,15 @@ version. CI proves that the files, service enablement, packages, and kernel
 modules are in the image; the physical test above provides the hardware input
 validation that CI itself cannot perform.
 
+## Community installation reports
+
+If you install this image on a KooTigers device, submit a
+[KooTigers installation report](https://github.com/mlo0352/kootigers-bazzite/issues/new?template=install-report.yml).
+Reports record the exact hardware revision, installation destination, and
+which device features work. Successful physical tests receive the
+`confirmed-install` label, providing an opt-in count without adding telemetry
+or a background reporting service to the operating system.
+
 ## Updates, rollback, and recovery
 
 Bazzite/bootc stages image updates transactionally. Inspect deployments with:
@@ -126,8 +135,9 @@ service from the next deployment.
 
 ## Limitations
 
-- The Goodix behavior is hardware- and firmware-specific and still requires a
-  real KooTigers installation test.
+- The Goodix behavior is hardware- and firmware-specific. It is confirmed on
+  one physical KooTigers unit, but other hardware and firmware revisions still
+  require individual testing.
 - Touch is not expected in the Anaconda installer runtime.
 - Automatic rotation depends on the machine exposing a supported IIO sensor;
   installing `iio-sensor-proxy` cannot create absent or unsupported hardware.

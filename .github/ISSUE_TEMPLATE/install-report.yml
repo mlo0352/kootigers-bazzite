@@ -1,0 +1,99 @@
+name: KooTigers installation report
+description: Report a successful installation or a hardware compatibility problem.
+title: "[Install report]: "
+labels:
+  - install-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing KooTigers Bazzite on physical hardware. Reports help
+        distinguish confirmed installations from repository downloads and
+        identify differences between KooTigers hardware and firmware revisions.
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: Installation result
+      options:
+        - Successful; touchscreen works
+        - Successful; touchscreen does not work
+        - Installation or boot failed
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Exact device model
+      description: Include the model number, listing name, or ASIN when available.
+      placeholder: KooTigers Intel N150 touchscreen mini PC
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: BIOS/firmware version
+      description: Enter "unknown" if it is not available.
+      placeholder: unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: destination
+    attributes:
+      label: Installation destination
+      options:
+        - Internal NVMe or SATA drive
+        - SD or microSD card
+        - External USB drive
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: image
+    attributes:
+      label: Image version or ISO SHA-256
+      description: Paste the ISO checksum or the image information from `bootc status`.
+      placeholder: 6d5fcb5c10a7946d0e9b78f6ba15d0f043a5637fcb5abd609ed3465abc487762
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: hardware
+    attributes:
+      label: Hardware results
+      options:
+        - label: The installed system boots successfully.
+        - label: Touch works immediately after the installed system boots.
+        - label: Touch input maps correctly to the built-in display.
+        - label: Touch works inside the graphical installer.
+        - label: Wi-Fi works.
+        - label: Bluetooth works.
+        - label: Audio works.
+        - label: Automatic screen rotation works.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Results and notes
+      description: Describe what worked, what failed, and any installation workarounds.
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Touchscreen diagnostics
+      description: If touch failed, paste the output of `sudo kootigers-touchscreen-diagnose`.
+      render: shell
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed passwords, tokens, serial numbers, and other sensitive information from this report.
+          required: true

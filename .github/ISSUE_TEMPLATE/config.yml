@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Touchscreen verification and diagnostics
+    url: https://github.com/mlo0352/kootigers-bazzite#verify-on-the-physical-kootigers
+    about: Read the verification commands and learn which logs to collect.
