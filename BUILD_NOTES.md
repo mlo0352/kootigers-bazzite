@@ -46,18 +46,21 @@
 
 The successful legacy Anaconda ISO is built from installer RPMs and embeds the
 custom Bazzite OCI payload. The target image's immutable `/usr` files are not
-the Anaconda live runtime, so touchscreen input is not promised during the
-installation itself; a USB mouse or keyboard should be available.
+the Anaconda live runtime, so the custom touchscreen service does not run
+during installation. Touch nevertheless worked in the graphical installer on
+the tested unit using the installer runtime's native hardware support. This is
+an observed result rather than a guarantee for future installer builds; a USB
+mouse or keyboard should still be available.
 
 CI verified the touchscreen files, enabled service, sensor package, and current
 Bazzite kernel modules. The final ISO was independently hashed on Windows and
 its ISO9660 contents were listed successfully, including BIOS/UEFI boot files,
 kernel/initrd, `images/install.img`, and the embedded OCI layout.
 
-On November 28, 2026, the image was installed on the physical KooTigers unit
-and the built-in touchscreen was confirmed working immediately, including
-usable input mapping on the built-in LCD. The following remain unverified:
+On November 28, 2026, the image was installed on the physical KooTigers unit.
+Touch worked in the graphical installer and immediately in the installed
+system, with correct input mapping on the built-in LCD. Wi-Fi, audio, and
+automatic screen rotation also worked. The following remain unverified:
 
-- Whether the hardware exposes a supported IIO orientation sensor and supports
-  reliable automatic rotation.
+- Bluetooth functionality on the tested unit.
 - Touchscreen behavior across future device firmware changes.

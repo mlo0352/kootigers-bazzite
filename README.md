@@ -74,17 +74,24 @@ the installed system.
 The legacy Anaconda ISO runtime is assembled from Fedora installer RPMs, not
 from the target image's immutable `/usr` tree. The supported template mechanism
 therefore does not make this project's service run inside the installer live
-environment. Touch is not promised during installation; use a USB mouse or
-keyboard. The installed custom image contains and enables the fix, so it runs
-automatically on the first installed-system boot and after future updates.
+environment. On the tested KooTigers unit, touch nevertheless worked in the
+graphical installer using the installer runtime's native hardware support.
+That behavior is not supplied by this project's service and is not guaranteed
+for every installer build, so keeping a USB mouse or keyboard available is
+still prudent. The installed custom image contains and enables the fix, so it
+runs automatically on the first installed-system boot and after future
+updates.
 
 ## Verify on the physical KooTigers
 
-Physical installation testing on November 28, 2026 confirmed that the built-in
-touchscreen works immediately after booting the installed custom image. This
-validates the Goodix initialization service and input mapping on the tested
-KooTigers unit. Automatic rotation and behavior across future firmware changes
-still need separate validation.
+Physical installation testing on November 28, 2026 confirmed touch in the
+graphical installer and confirmed that the built-in touchscreen works
+immediately after booting the installed custom image. Touch input mapped
+correctly to the display; Wi-Fi, audio, and automatic screen rotation also
+worked on the tested KooTigers unit. Bluetooth was not tested. These results
+validate the Goodix initialization service and installed-system input mapping
+on this unit; other hardware revisions and future firmware changes still need
+individual validation.
 
 After the first installed-system boot, run:
 
@@ -138,8 +145,11 @@ service from the next deployment.
 - The Goodix behavior is hardware- and firmware-specific. It is confirmed on
   one physical KooTigers unit, but other hardware and firmware revisions still
   require individual testing.
-- Touch is not expected in the Anaconda installer runtime.
-- Automatic rotation depends on the machine exposing a supported IIO sensor;
-  installing `iio-sensor-proxy` cannot create absent or unsupported hardware.
+- The Anaconda runtime does not contain this project's initialization service.
+  Touch worked in the tested installer, but that result is not guaranteed for
+  other installer builds or hardware revisions.
+- Automatic rotation worked on the tested unit, but it depends on the machine
+  exposing a supported IIO sensor; `iio-sensor-proxy` cannot create absent or
+  unsupported hardware on other revisions.
 - The PCI reset can briefly reset other devices on the same controller during
   boot, matching the community workaround's behavior.
