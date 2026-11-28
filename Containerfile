@@ -4,7 +4,10 @@ COPY build_files /
 COPY system_files /system_files
 
 # Base image: normal (non-NVIDIA, non-Deck) Bazzite KDE stable.
-FROM ghcr.io/ublue-os/bazzite:stable@sha256:b923f92d5a5b59eb992e269383eba2744601052da9d3d1595f76e79aa6ce2df0
+# Track the stable tag as the current Universal Blue image template does. GHCR
+# garbage-collects old untagged manifests, so pinning this moving tag to a
+# digest eventually makes scheduled builds fail with "manifest unknown".
+FROM ghcr.io/ublue-os/bazzite:stable
 
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
